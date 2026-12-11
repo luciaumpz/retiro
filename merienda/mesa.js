@@ -2,7 +2,7 @@
    (ver merienda-confirmaciones.gs en la raíz del repo). */
 (function(){
   // Pegá acá la URL de la app web de Apps Script (termina en /exec).
-  var API = window.MERIENDA_API || '';
+  var API = window.MERIENDA_API || 'https://script.google.com/macros/s/AKfycbxI7Q-0M6ApJz_UzYmOmlH_4BAa-UdhPfazgrNnQX2MAY4ZHIO-qoI_W6J7-qo5W9oT/exec';
   var MAX = 21;
   var LU = { nombre: 'Lu', foto: '' };
 
