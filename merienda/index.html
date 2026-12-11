@@ -178,7 +178,7 @@
   .modal-card .script{font-size:40px;line-height:1.1;margin-bottom:6px;}
   .modal-card p{font-size:15px;margin-bottom:14px;}
   .campo{display:block;text-align:left;margin:16px 0;font-size:14px;font-weight:500;color:var(--lila-dark);letter-spacing:.03em;}
-  .campo input[type=text]{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:300;font-size:16px;color:var(--tinta);border:1px solid var(--line);border-radius:4px;background:#fff;}
+  .campo input[type=text], .campo input[type=email]{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:300;font-size:16px;color:var(--tinta);border:1px solid var(--line);border-radius:4px;background:#fff;}
   .foto-pick{display:flex;align-items:center;gap:14px;margin-top:8px;cursor:pointer;font-weight:300;color:var(--tinta);}
   .foto-pick .prev{width:58px;height:58px;border-radius:50%;flex:none;border:1.5px dashed var(--lila-suave);background:var(--lila-claro) center/cover;display:grid;place-items:center;font-size:22px;color:var(--lila);}
   .foto-pick input{position:absolute;opacity:0;width:1px;height:1px;}
@@ -188,7 +188,7 @@
   .modal-card .btn[disabled]{opacity:.6;cursor:wait;}
   .aviso{font-size:12px !important;color:var(--salvia);margin:14px 0 0 !important;}
   .error{color:#A0384F;font-size:14px;min-height:1em;}
-  .exito .btn + .btn{margin-top:10px;}
+  .exito .btn{margin-top:0;}
   .transfer{max-width:520px;margin:28px auto 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;text-align:left;}
   .transfer h4{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--oliva);margin-bottom:10px;text-align:center;}
   .dato{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;}
@@ -536,6 +536,9 @@
       <label class="campo">¿Cómo querés aparecer en la mesa?
         <input type="text" id="f-nombre" maxlength="24" placeholder="Tu nombre" autocomplete="given-name">
       </label>
+      <label class="campo">Tu mail <span style="font-weight:300;">(para mandarte la confirmación)</span>
+        <input type="email" id="f-mail" maxlength="120" placeholder="tu@mail.com" autocomplete="email" inputmode="email">
+      </label>
       <div class="campo">¿De qué participaste conmigo?
         <div class="chips" id="f-participo">
           <label><input type="checkbox" value="Retiro"><span>Retiro</span></label>
@@ -569,8 +572,11 @@
     <div class="exito" id="exito" hidden>
       <p class="script">¡Te espero el 22!</p>
       <p id="exito-txt">Tu lugar en la mesa ya es tuyo.</p>
-      <a class="btn btn-primary" id="exito-wa" href="#" target="_blank" rel="noopener">Avisale a Lu por WhatsApp</a>
-      <button class="btn btn-ghost" type="button" data-cerrar>Ver la mesa</button>
+      <p style="margin:4px 0 10px;font-weight:500;color:var(--lila-dark);">Dejalo en tu calendario 🗓️</p>
+      <a class="btn btn-primary js-gcal" href="#" target="_blank" rel="noopener">Agendalo en Google Calendar</a>
+      <a class="btn btn-ghost" href="merienda.ics" download style="margin-top:10px;">Agendalo en iPhone / Outlook</a>
+      <a class="btn btn-ghost" id="exito-wa" href="#" target="_blank" rel="noopener" style="margin-top:10px;">Avisale a Lu por WhatsApp</a>
+      <button class="btn btn-ghost" type="button" data-cerrar style="margin-top:10px;">Ver la mesa</button>
     </div>
   </div>
 </div>
@@ -652,7 +658,7 @@
   var TRANSFERENCIA = [
     ['Cuenta', 'Prex'],
     ['Número de cuenta', '86285', '86285'],
-    ['Titular', 'Lucía Umpierres'],
+    ['Titular', 'Lucía Umpierrez'],
     ['Monto', '$ 1.125', '1125']
   ];
   function pintarTransfer(el){
@@ -776,12 +782,14 @@
     var err = document.getElementById('f-error');
     var btn = document.getElementById('f-enviar');
     if (!nombre){ err.textContent = 'Escribí tu nombre'; return; }
+    var mail = document.getElementById('f-mail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ err.textContent = 'Revisá tu mail: ahí te llega la confirmación'; return; }
     if (!participo.length){ err.textContent = 'Contame de qué participaste (podés elegir varias)'; return; }
     if (!compData){ err.textContent = 'Subí el comprobante de la transferencia o del depósito'; return; }
     if (!document.getElementById('f-compromiso').checked){ err.textContent = 'Marcá que te comprometés a ir 🤍'; return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Guardando tu lugar…';
     var datos = {
-      nombre: nombre, foto: fotoData, participo: participo.join(', '), comprobante: compData,
+      nombre: nombre, mail: mail, foto: fotoData, participo: participo.join(', '), comprobante: compData,
       llevas: document.getElementById('f-llevas').value.trim(),
       proximo: document.getElementById('f-proximo').value.trim()
     };
@@ -791,7 +799,7 @@
       if (!r.ok){ err.textContent = r.error || 'No se pudo guardar. Probá de nuevo.'; return; }
       yaConfirmada = nombre; localStorage.setItem('merienda22-confirmada', nombre);
       document.getElementById('exito-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola Lu! 🌸 Ya transferí y confirmé en la página: voy a la merienda de fin de año el martes 22 a las 18 h 🤍 Soy ' + nombre + '.');
-      document.getElementById('exito-txt').textContent = 'Recibí tu comprobante y ya estás sentada en la mesa, ' + nombre + '. Agendalo así no te lo olvidás.';
+      document.getElementById('exito-txt').textContent = 'Recibí tu comprobante y ya estás sentada en la mesa, ' + nombre + '. Te mandé la confirmación a ' + mail + ' (si no la ves, fijate en spam).';
       form.hidden = true; exito.hidden = false;
       lluviaPetalos(); pintar(r.confirmadas);
     }).catch(function(){
