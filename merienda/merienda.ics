@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lucia Umpierrez//Merienda de fin de año//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:merienda-fin-de-anio-2026@luciaumpz.github.io
+DTSTAMP:20261211T120000Z
+DTSTART:20261222T210000Z
+DTEND:20261222T233000Z
+SUMMARY:Merienda de fin de año con Lu 🌸
+LOCATION:Queriéndote (Sala Magdala)\, Ellauri 1249\, Montevideo
+DESCRIPTION:Merienda de fin de año con todas las que caminamos juntas este año.\nDegustación Queriéndote para compartir de a dos (ya pagaste tu parte por transferencia).\nhttps://luciaumpz.github.io/retiro/merienda/
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hoy es la merienda de fin de año 🌸
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merienda de fin de año · Martes 22 de diciembre</title>
+<link rel="canonical" href="https://luciaumpz.github.io/retiro/merienda/">
+<meta name="description" content="Merienda de fin de año para todas las que caminamos juntas este año en retiros, mentorías y programas. Martes 22 de diciembre de 18 a 20:30 h en la Sala Magdala de Queriéndote, Ellauri 1249, Montevideo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Lucía Umpierrez">
+<meta property="og:title" content="Estás invitada · Merienda de fin de año 🌸">
+<meta property="og:description" content="Martes 22 de diciembre · 18 h · Queriéndote, Montevideo. Confirmá tu lugar hasta el viernes 18.">
+<meta property="og:url" content="https://luciaumpz.github.io/retiro/merienda/">
+<meta property="og:image" content="https://luciaumpz.github.io/retiro/merienda/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="mesa.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=' js intro-on';</script>
+<style>
+  :root{
+    --tinta:#2A1E3D;
+    --noche:#3D2B5E;
+    --lila-dark:#5E4391;
+    --lila:#7B5EA7;
+    --lila-suave:#B9A3DA;
+    --rosa:#D9AFC9;
+    --lila-claro:#EFE7F7;
+    --menta:#DCEBE2;
+    --salvia:#7E9A8A;
+    --oliva:#6E7746;
+    --dorado:#B8925A;
+    --crema:#FBF8F3;
+    --papel:#F4EFE6;
+    --line:rgba(94,67,145,0.18);
+    --display:'Cormorant Garamond', serif;
+    --script:'Parisienne', cursive;
+    --sans:'Jost', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:17px;overflow-x:hidden;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  .narrow{max-width:680px;margin:0 auto;}
+  .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--salvia);}
+  .script{font-family:var(--script);font-weight:400;color:var(--lila-dark);}
+  h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;color:var(--lila-dark);}
+  h2{font-size:clamp(34px,5vw,50px);margin:10px 0 18px;}
+  h2 em{font-style:italic;font-weight:400;}
+  section{padding:96px 0;position:relative;}
+  .center{text-align:center;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
+    padding:48px 20px;overflow:hidden;
+    background:url('papel.jpg') center/cover no-repeat, var(--papel);
+  }
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(251,248,243,.88) 0%, rgba(251,248,243,.55) 55%, rgba(251,248,243,.15) 100%);}
+  .petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .petal{position:absolute;top:-6%;width:12px;height:10px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,var(--rosa),#E9C3CF);opacity:.75;animation:fall linear infinite;}
+  @keyframes fall{
+    0%{transform:translate(0,0) rotate(0);opacity:0;}
+    10%{opacity:.8;}
+    100%{transform:translate(var(--drift,60px),110vh) rotate(540deg);opacity:0;}
+  }
+  .invite{
+    position:relative;z-index:2;max-width:560px;width:100%;text-align:center;
+    background:rgba(251,248,243,.92);border:1px solid var(--line);border-radius:4px;
+    padding:56px 36px 44px;box-shadow:0 30px 80px -30px rgba(42,30,61,.35);
+    backdrop-filter:blur(2px);
+  }
+  .invite::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,146,90,.45);border-radius:2px;pointer-events:none;}
+  .invite .eyebrow{color:var(--oliva);}
+  .invite .script{font-size:clamp(46px,9vw,64px);line-height:1.05;margin:14px 0 6px;}
+  .invite h1{font-size:clamp(25px,4.4vw,32px);font-style:italic;font-weight:400;color:var(--tinta);margin-bottom:26px;}
+  .when{display:flex;flex-direction:column;gap:2px;margin:0 auto 30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:380px;}
+  .when strong{font-family:var(--display);font-size:28px;font-weight:600;color:var(--lila-dark);line-height:1.2;}
+  .when .hora{font-size:22px;font-weight:500;}
+  .when span{font-size:15px;color:var(--tinta);}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.04em;text-decoration:none;border:1px solid var(--lila-dark);transition:transform .2s, background .2s, color .2s;cursor:pointer;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--lila-dark);color:#fff;}
+  .btn-primary:hover{background:var(--lila);}
+  .btn-ghost{background:transparent;color:var(--lila-dark);}
+  .btn-ghost:hover{background:var(--lila-claro);}
+  .btn svg{width:18px;height:18px;flex:none;}
+  .deadline{margin-top:18px;font-size:14px;color:var(--oliva);}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--tinta);opacity:.7;text-decoration:none;}
+
+  /* ---------- CARTA DE LU ---------- */
+  .note{background:var(--crema);}
+  .note p{font-family:var(--display);font-size:clamp(21px,2.6vw,25px);line-height:1.55;margin-bottom:18px;}
+  .note .firma{font-family:var(--script);font-size:40px;color:var(--lila-dark);margin-top:10px;}
+  .who{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 34px;}
+  .who span{padding:8px 18px;border-radius:999px;background:var(--menta);color:var(--tinta);font-size:14px;letter-spacing:.06em;}
+
+  /* ---------- FOTOS ---------- */
+  .fotos{background:var(--menta);}
+  .gallery{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;margin-top:40px;}
+  .gallery figure{overflow:hidden;border-radius:4px;position:relative;background:#cfe0d6;}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease;}
+  .gallery figure:hover img{transform:scale(1.04);}
+  .gallery .big{grid-row:1 / span 2;aspect-ratio:9/16;}
+  .gallery .sm{aspect-ratio:auto;}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#fff;letter-spacing:.05em;background:linear-gradient(transparent,rgba(30,20,25,.55));}
+  .lugar-txt{max-width:620px;margin:0 auto;}
+
+  /* ---------- LA MERIENDA ---------- */
+  .menu{background:var(--crema);}
+  .carta{
+    max-width:640px;margin:40px auto 0;background:#fff;border:1px solid var(--line);
+    padding:48px 40px;border-radius:4px;position:relative;
+    box-shadow:0 24px 60px -36px rgba(42,30,61,.4);
+  }
+  .carta::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,146,90,.35);pointer-events:none;}
+  .carta-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;}
+  .carta-head h3{font-size:30px;}
+  .carta-head h3 small{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);font-weight:400;margin-top:6px;}
+  .carta-head .precio{font-family:var(--display);font-size:30px;color:var(--tinta);white-space:nowrap;}
+  .carta-group{margin-bottom:20px;}
+  .carta-group h4{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--oliva);margin-bottom:8px;}
+  .carta-group ul{list-style:none;}
+  .carta-group li{padding:5px 0 5px 22px;position:relative;font-size:16px;}
+  .carta-group li::before{content:"❀";position:absolute;left:0;top:5px;font-size:12px;color:var(--rosa);}
+  .rinde{margin-top:8px;padding:14px 18px;background:var(--lila-claro);border-radius:4px;font-size:15px;text-align:center;}
+
+  /* ---------- PRECIO ---------- */
+  .cuenta{background:var(--papel);}
+  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:40px 0 28px;}
+  .paso{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 14px;text-align:center;}
+  .paso .lbl{display:block;font-size:13px;color:var(--salvia);letter-spacing:.04em;margin-bottom:6px;min-height:40px;}
+  .paso .num{font-family:var(--display);font-size:30px;font-weight:600;color:var(--tinta);}
+  .paso.total{background:var(--lila-dark);border-color:var(--lila-dark);}
+  .paso.total .lbl{color:var(--lila-claro);}
+  .paso.total .num{color:#fff;font-size:36px;}
+  .pago-lugar{max-width:640px;margin:0 auto;text-align:center;}
+  .pago-lugar p{margin-bottom:12px;}
+  .tag{display:inline-block;margin-top:6px;padding:8px 18px;border-radius:999px;border:1px solid var(--oliva);color:var(--oliva);font-size:14px;letter-spacing:.05em;}
+
+  /* ---------- DETALLES ---------- */
+  .detalles{background:var(--crema);}
+  .det-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;}
+  .det{padding:30px 24px;border:1px solid var(--line);border-radius:4px;background:#fff;text-align:center;}
+  .det .ico{font-size:26px;margin-bottom:10px;}
+  .det h3{font-size:24px;margin-bottom:6px;}
+  .det p{font-size:15px;}
+  .det a.link{display:inline-block;margin-top:12px;font-size:14px;color:var(--lila-dark);font-weight:500;letter-spacing:.04em;text-underline-offset:4px;}
+
+  /* ---------- COMPROMISO ---------- */
+  .compromiso{background:var(--noche);color:#F3EEF9;text-align:center;overflow:hidden;}
+  .compromiso::before{content:"";position:absolute;inset:0;background:url('papel.jpg') center/cover;opacity:.08;}
+  .compromiso .wrap{position:relative;}
+  .compromiso .eyebrow{color:var(--lila-suave);}
+  .compromiso h2{color:#fff;}
+  .compromiso p{max-width:600px;margin:0 auto 16px;font-size:18px;}
+  .mesa-box{font-size:15px;margin:34px auto 14px;}
+  .cupos-txt{font-size:15px;color:var(--lila-claro);letter-spacing:.04em;}
+  .cupos-txt strong{color:#fff;font-weight:500;}
+
+  /* ---------- MODAL CONFIRMAR ---------- */
+  .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(42,30,61,.72);backdrop-filter:blur(3px);}
+  .modal.open{display:flex;}
+  .modal-card{position:relative;width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--crema);border-radius:6px;padding:40px 28px 30px;text-align:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);}
+  .modal-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(184,146,90,.4);pointer-events:none;border-radius:3px;}
+  .modal-x{position:absolute;top:14px;right:16px;z-index:2;background:none;border:0;font-size:26px;line-height:1;color:var(--lila-dark);cursor:pointer;}
+  .modal-card .script{font-size:40px;line-height:1.1;margin-bottom:6px;}
+  .modal-card p{font-size:15px;margin-bottom:14px;}
+  .campo{display:block;text-align:left;margin:16px 0;font-size:14px;font-weight:500;color:var(--lila-dark);letter-spacing:.03em;}
+  .campo input[type=text]{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:300;font-size:16px;color:var(--tinta);border:1px solid var(--line);border-radius:4px;background:#fff;}
+  .foto-pick{display:flex;align-items:center;gap:14px;margin-top:8px;cursor:pointer;font-weight:300;color:var(--tinta);}
+  .foto-pick .prev{width:58px;height:58px;border-radius:50%;flex:none;border:1.5px dashed var(--lila-suave);background:var(--lila-claro) center/cover;display:grid;place-items:center;font-size:22px;color:var(--lila);}
+  .foto-pick input{position:absolute;opacity:0;width:1px;height:1px;}
+  .check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14px;margin:18px 0 20px;cursor:pointer;}
+  .check input{margin-top:4px;width:18px;height:18px;accent-color:var(--lila-dark);flex:none;}
+  .modal-card .btn{width:100%;justify-content:center;}
+  .modal-card .btn[disabled]{opacity:.6;cursor:wait;}
+  .aviso{font-size:12px !important;color:var(--salvia);margin:14px 0 0 !important;}
+  .error{color:#A0384F;font-size:14px;min-height:1em;}
+  .exito .btn + .btn{margin-top:10px;}
+  .transfer{max-width:520px;margin:28px auto 0;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;text-align:left;}
+  .transfer h4{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--oliva);margin-bottom:10px;text-align:center;}
+  .dato{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;}
+  .dato:last-of-type{border-bottom:0;}
+  .dato .k{color:var(--salvia);font-size:13px;}
+  .dato .v{font-weight:500;color:var(--tinta);text-align:right;word-break:break-word;}
+.nota-deposito{margin:12px 0 0 !important;padding-top:12px;border-top:1px solid var(--line);font-size:13px !important;color:var(--salvia);text-align:left;}
+  .copiar{flex:none;border:1px solid var(--lila-suave);background:var(--lila-claro);color:var(--lila-dark);border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer;}
+  .transparencia{max-width:600px;margin:26px auto 0;padding:18px 22px;border-left:3px solid var(--lila-suave);background:rgba(255,255,255,.6);text-align:left;font-size:15px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+  .chips label{position:relative;cursor:pointer;}
+  .chips input{position:absolute;opacity:0;}
+  .chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--lila-suave);font-weight:300;font-size:14px;color:var(--tinta);background:#fff;transition:background .2s,color .2s;}
+  .chips input:checked + span{background:var(--lila-dark);border-color:var(--lila-dark);color:#fff;}
+  .chips input:focus-visible + span{outline:2px solid var(--lila);outline-offset:2px;}
+  .campo textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:300;font-size:15px;color:var(--tinta);border:1px solid var(--line);border-radius:4px;background:#fff;min-height:74px;resize:vertical;}
+  .file-pick{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border:1.5px dashed var(--lila-suave);border-radius:6px;background:#fff;cursor:pointer;font-weight:300;color:var(--tinta);font-size:14px;}
+  .file-pick input{position:absolute;opacity:0;width:1px;height:1px;}
+  .file-pick.ok{border-style:solid;border-color:var(--oliva);background:#F4F6EC;}
+  .modal-sep{margin:22px 0 4px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--oliva);font-weight:500;}
+  .monto{font-family:var(--display);font-size:30px;font-weight:600;color:var(--lila-dark);}
+  .burst{position:fixed;inset:0;pointer-events:none;z-index:95;overflow:hidden;}
+  .burst span{position:absolute;top:-4%;width:12px;height:10px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,var(--rosa),var(--lila-suave));animation:fall linear forwards;}
+  .fecha-limite{display:inline-block;margin:30px 0 32px;padding:14px 28px;border:1px solid rgba(255,255,255,.4);border-radius:4px;font-family:var(--display);font-size:24px;color:#fff;}
+  .compromiso .btn-primary{background:#fff;color:var(--lila-dark);border-color:#fff;}
+  .compromiso .btn-primary:hover{background:var(--lila-claro);}
+  .compromiso .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6);}
+  .compromiso .btn-ghost:hover{background:rgba(255,255,255,.1);}
+
+  footer{padding:46px 20px;text-align:center;background:var(--crema);font-size:14px;color:var(--salvia);}
+  footer .script{font-size:34px;display:block;margin-bottom:4px;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* calendar choice */
+  .cal-menu{display:none;margin-top:12px;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .cal-menu.open{display:flex;}
+  .cal-menu a{font-size:14px;padding:10px 18px;}
+
+
+  /* ---------- SOBRE DE ENTRADA ---------- */
+  html.intro-on, html.intro-on body{overflow:hidden;}
+  .sobre-intro{
+    position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px;
+    background:radial-gradient(ellipse at 50% 45%, #4E3878 0%, #2A1E3D 78%);
+    transition:opacity .9s ease, visibility 0s linear .9s;
+  }
+  html.js .sobre-intro{display:flex;}
+  .sobre-intro::before{content:"";position:absolute;inset:0;background:url('papel.jpg') center/cover;opacity:.07;pointer-events:none;}
+  .sobre-intro.fuera{opacity:0;visibility:hidden;}
+  .sobre-intro .petals{z-index:0;}
+  .sobre-top{position:relative;text-align:center;color:#F3EEF9;}
+  .sobre-top .eyebrow{color:var(--lila-suave);}
+  .sobre-top .script{color:#fff;font-size:clamp(34px,8vw,46px);line-height:1.1;margin-top:8px;}
+  .env-wrap{position:relative;perspective:1200px;cursor:pointer;}
+  .env{position:relative;width:min(340px,82vw);aspect-ratio:4/3;animation:flotar 3.6s ease-in-out infinite;filter:drop-shadow(0 26px 34px rgba(0,0,0,.35));}
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(-1.2deg);}50%{transform:translateY(-12px) rotate(1.2deg);}}
+  .env-back{position:absolute;inset:0;background:#D9CBE9;border-radius:6px;z-index:0;}
+  .env-letter{
+    position:absolute;left:6%;right:6%;top:5%;bottom:8%;z-index:2;background:var(--crema);border-radius:3px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;text-align:center;
+    transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;
+  }
+  .env-letter::before{content:"";position:absolute;inset:6px;border:1px solid rgba(184,146,90,.5);pointer-events:none;}
+  .env-letter .script{font-size:clamp(22px,5.4vw,28px);color:var(--lila-dark);line-height:1.1;}
+  .env-letter small{font-size:11px;letter-spacing:.3em;color:var(--oliva);margin-top:6px;}
+  .env-front{
+    position:absolute;inset:0;z-index:3;border-radius:6px;
+    background:linear-gradient(165deg,#F4EEFA 0%,#E4D7F0 100%);
+    clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7%;
+  }
+  .env-front .script{font-size:clamp(28px,7vw,36px);color:var(--lila-dark);line-height:1;}
+  .env-front .para{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--lila);margin-top:6px;}
+  .env-flap{
+    position:absolute;left:0;right:0;top:0;height:52%;z-index:4;
+    background:linear-gradient(180deg,#E9DFF4 0%,#CDBBE3 100%);
+    clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;
+    transition:transform .7s ease, z-index 0s linear .35s;
+  }
+  .seal{
+    position:absolute;left:50%;top:52%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#A68AD0,#5E4391 70%);color:#F3EEF9;
+    display:grid;place-items:center;font-size:26px;box-shadow:0 4px 10px rgba(0,0,0,.3), inset 0 0 0 3px rgba(255,255,255,.15);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .sobre-intro.abierto .env{animation:none;}
+  .sobre-intro.abierto .seal{opacity:0;transform:scale(.5);}
+  .sobre-intro.abierto .env-flap{transform:rotateX(180deg);z-index:1;}
+  .sobre-intro.abierto .env-letter{transform:translateY(-58%);}
+  .btn-abrir{position:relative;background:#fff;color:var(--lila-dark);border-color:#fff;padding:16px 34px;}
+  .btn-abrir:hover{background:var(--lila-claro);}
+  .sobre-intro.abierto .btn-abrir, .sobre-intro.abierto .sobre-top, .sobre-intro.abierto .sobre-hint{opacity:0;transition:opacity .4s;}
+  .sobre-hint{font-size:13px;color:var(--lila-suave);letter-spacing:.08em;margin-top:-18px;}
+  html.js .invite{opacity:0;transform:translateY(30px) scale(.97);transition:opacity 1s ease .2s, transform 1s ease .2s;}
+  html.js.abierta .invite{opacity:1;transform:none;}
+
+  @media (max-width:760px){
+    section{padding:72px 0;}
+    .invite{padding:46px 22px 36px;}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .gallery .big{grid-column:1 / span 2;grid-row:auto;aspect-ratio:4/5;}
+    .gallery .sm{aspect-ratio:3/4;}
+    .carta{padding:38px 24px;}
+    .carta-head{flex-direction:column;gap:4px;}
+    .pasos{grid-template-columns:1fr 1fr;}
+    .det-grid{grid-template-columns:1fr;}
+    .btn{width:100%;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SOBRE DE ENTRADA ================= -->
+<div class="sobre-intro" id="sobre" role="dialog" aria-label="Invitación">
+  <div class="petals" id="petals-sobre" aria-hidden="true"></div>
+  <div class="sobre-top">
+    <p class="eyebrow">Te llegó algo</p>
+    <p class="script">Tenés una invitación</p>
+  </div>
+  <div class="env-wrap" id="env" aria-hidden="true">
+    <div class="env">
+      <div class="env-back"></div>
+      <div class="env-letter"><span class="script">Merienda de fin de año</span><small>22 · 12</small></div>
+      <div class="env-front"><span class="script">Invitación</span><span class="para" id="para-sobre">para vos</span></div>
+      <div class="env-flap"></div>
+      <div class="seal">❀</div>
+    </div>
+  </div>
+  <button class="btn btn-abrir" id="abrir" type="button">Abrir invitación</button>
+  <p class="sobre-hint">o tocá el sobre</p>
+</div>
+
+
+<!-- ================= HERO / INVITACIÓN ================= -->
+<header class="hero">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="invite">
+    <p class="eyebrow" id="hero-eyebrow">Estás invitada</p>
+    <p class="script">Merienda de fin de año</p>
+    <h1>para celebrar todo lo que florecimos juntas</h1>
+    <div class="when">
+      <strong>Martes 22 de diciembre</strong>
+      <strong class="hora">18 a 20:30 h</strong>
+      <span>Sala Magdala · Queriéndote<br>Ellauri 1249, Montevideo</span>
+    </div>
+    <div class="btns">
+      <a class="btn btn-primary js-confirmar" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Confirmo que voy
+      </a>
+      <button class="btn btn-ghost js-cal" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Agendalo
+      </button>
+    </div>
+    <div class="cal-menu" id="cal-menu-1">
+      <a class="btn btn-ghost js-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn btn-ghost" href="merienda.ics" download>iPhone / Outlook</a>
+    </div>
+    <p class="deadline">Confirmá y transferí hasta el <strong>viernes 18 de diciembre</strong> · 21 lugares</p>
+  </div>
+  <a class="scroll-hint" href="#carta">Seguí leyendo ↓</a>
+</header>
+
+<!-- ================= CARTA DE LU ================= -->
+<section class="note" id="carta">
+  <div class="wrap narrow center reveal">
+    <p class="eyebrow">Para vos</p>
+    <h2>Este año fuiste <em>muy valiente</em></h2>
+    <div class="who">
+      <span>Retiros</span><span>Mentorías</span><span>Programas</span>
+    </div>
+    <p>Te tiraste al agua. Tomaste decisiones, pasaste a la acción, aprendiste cosas nuevas. Te animaste a construir una vida alineada con vos: dejaste de silenciar ese llamado que tenés por dentro y empezaste a avanzar.</p>
+    <p>Te permitiste encontrar tu propósito y conectar con él. <strong>Y eso hay que reconocerlo y celebrarlo.</strong></p>
+    <p>Por eso te invito a una tarde en un entorno potenciador de mujeres, con todas las que caminamos juntas este año, para llenarte de energía y cerrar el año con muchísima gratitud.</p>
+    <p class="firma">Con amor, Lu</p>
+  </div>
+</section>
+
+<!-- ================= FOTOS ================= -->
+<section class="fotos">
+  <div class="wrap">
+    <div class="center reveal lugar-txt">
+      <p class="eyebrow">El lugar</p>
+      <h2>La Sala Magdala, <em>solo para nosotras</em></h2>
+      <p>Vamos a estar en la Sala Magdala de Queriéndote: una sala privada hermosa, con el techo pintado de flores y una mesa larga para todas. El salón no nos cobra nada extra por el espacio.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure class="big"><img src="juntas.jpg" alt="Grupo de mujeres sonriendo alrededor de una mesa larga con la merienda servida" loading="lazy"><figcaption>La vez anterior 🤍</figcaption></figure>
+      <figure class="sm"><img src="salon.jpg" alt="Salón con techo pintado de flores y una mesa larga preparada" loading="lazy"></figure>
+      <figure class="sm"><img src="mesa.jpg" alt="Mesa puesta con tazas blancas frente a un sillón bordó" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LA MERIENDA ================= -->
+<section class="menu">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">La merienda</p>
+      <h2>Degustación <em>Queriéndote</em></h2>
+      <p>Una merienda épica y riquísima, para compartir de a dos. Y al final, brindamos todas juntas con el espumante 🥂</p>
+    </div>
+    <div class="carta reveal">
+      <div class="carta-head">
+        <h3>Degustación Queriéndote<small>Para 2 personas</small></h3>
+        <span class="precio">$ 2.250</span>
+      </div>
+      <div class="carta-group">
+        <h4>Para tomar</h4>
+        <ul>
+          <li>Dos bebidas calientes a elección: té (blend de la carta), café, cortado o capuccino</li>
+          <li>Vasitos de exprimido de naranja</li>
+          <li>2 copas de espumante rosé, para el brindis final 🥂</li>
+        </ul>
+      </div>
+      <div class="carta-group">
+        <h4>Salado</h4>
+        <ul>
+          <li>Scons con mermelada y queso crema</li>
+          <li>Sándwiches de pan de nuez</li>
+          <li>Mini pitas rellenas</li>
+          <li>Canastitas de masa filo rellenas</li>
+          <li>Dos petit vol au vent rellenos de palta</li>
+        </ul>
+      </div>
+      <div class="carta-group">
+        <h4>Dulce</h4>
+        <ul>
+          <li>Minitarteletas de masa brisé de chocolate con arándanos y de dulce de leche con frutos secos</li>
+          <li>Shots de mousse de chocolate con coulis de frutos rojos</li>
+          <li>Bombas de limón con glasé de chocolate blanco</li>
+          <li>Cookies decoradas</li>
+          <li>Dos medias porciones de torta a elección</li>
+        </ul>
+      </div>
+      <p class="rinde"><strong>Importante:</strong> para usar la sala privada, el salón nos pide que todas consumamos esta merienda (una cada dos). No se puede pedir otra cosa en su lugar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUÁNTO SALE ================= -->
+<section class="cuenta">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Cuánto sale</p>
+      <h2>Cada una paga <em>$ 1.125</em></h2>
+      <p>Con la propina incluida. Te muestro la cuenta:</p>
+    </div>
+    <div class="pasos reveal">
+      <div class="paso"><span class="lbl">Merienda para 2</span><span class="num">$ 2.250</span></div>
+      <div class="paso"><span class="lbl">Con el 10% de descuento que conseguí</span><span class="num">$ 2.025</span></div>
+      <div class="paso"><span class="lbl">+ 10% de propina</span><span class="num">$ 2.250</span></div>
+      <div class="paso total"><span class="lbl">Dividido entre 2: lo que pagás vos</span><span class="num">$ 1.125</span></div>
+    </div>
+    <div class="pago-lugar reveal">
+      <p>El descuento que nos hacen cubre justo la propina.</p>
+      <p><strong>Tu lugar se confirma con la transferencia.</strong> Me transferís tus $ 1.125 y yo le pago al salón todo junto. Si ese día querés pedir algo más, eso lo pagás aparte en el lugar.</p>
+      <span class="tag">Transferencia previa · $ 1.125</span>
+      <div class="transparencia">
+        <strong>Para que quede clarísimo:</strong> no te estoy sumando nada. Es el precio de la carta de Queriéndote (lo podés ver en <a href="https://queriendote.uy" target="_blank" rel="noopener">queriendote.uy</a>), con el descuento y la propina. Lo cobro yo antes por dos motivos: porque necesito que confirmar sea un compromiso de verdad, y porque somos muchas y es mucho más fácil pagar una sola cuenta.
+      </div>
+      <div class="transfer" id="transfer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DETALLES ================= -->
+<section class="detalles">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Todo lo que tenés que saber</p>
+      <h2>Te espero <em>ahí</em></h2>
+    </div>
+    <div class="det-grid reveal">
+      <div class="det">
+        <div class="ico">🗓️</div>
+        <h3>Cuándo</h3>
+        <p>Martes 22 de diciembre<br>de 18 a 20:30 h</p>
+        <a class="link js-cal" href="#" role="button">Agendalo →</a>
+        <div class="cal-menu" id="cal-menu-2">
+          <a class="btn btn-ghost js-gcal" href="#" target="_blank" rel="noopener">Google</a>
+          <a class="btn btn-ghost" href="merienda.ics" download>iPhone / Outlook</a>
+        </div>
+      </div>
+      <div class="det">
+        <div class="ico">📍</div>
+        <h3>Dónde</h3>
+        <p>Sala Magdala · Queriéndote<br>Ellauri 1249, Montevideo</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&query=Queri%C3%A9ndote%20Ellauri%201249%20Montevideo" target="_blank" rel="noopener">Ver en el mapa →</a>
+      </div>
+      <div class="det">
+        <div class="ico">💜</div>
+        <h3>Cómo confirmar</h3>
+        <p>Transferí o depositá $ 1.125 y completá el formulario con tu comprobante, hasta el viernes 18</p>
+        <a class="link" href="#confirmar">Confirmar mi lugar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPROMISO + CONFIRMAR ================= -->
+<section class="compromiso" id="confirmar">
+  <div class="wrap reveal">
+    <p class="eyebrow">Confirmá tu lugar</p>
+    <h2>Sumate a la mesa</h2>
+    <p class="cupos-txt">Somos 22 como máximo: 21 lugares + Lu</p>
+    <div class="mesa-box" id="mesa" aria-label="Mesa con los lugares confirmados"></div>
+    <p class="cupos-txt" id="cupos-txt" aria-live="polite"></p>
+    <p style="margin-top:28px;">Reservo el salón con nuestro número exacto, así que te pido algo con todo el cariño: <strong>si confirmás, comprometete a ir.</strong> Cada lugar que se confirma es uno que otra no puede tomar.</p>
+    <p>Para confirmar: <strong>transferí $ 1.125</strong> y completá el formulario con tu comprobante. Ahí mismo te sentás en la mesa. Los lugares se confirman por orden de llegada.</p>
+    <p>Si te surge algo, avisame lo antes posible: podés pasarle tu lugar a otra de la comunidad.</p>
+    <div class="fecha-limite">Confirmá y transferí hasta el viernes 18 de diciembre</div>
+    <div class="btns">
+      <a class="btn btn-primary js-confirmar" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        Confirmo que voy
+      </a>
+      <button class="btn btn-ghost js-cal" type="button">Agendalo</button>
+    </div>
+    <div class="cal-menu" id="cal-menu-3">
+      <a class="btn btn-ghost js-gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn btn-ghost" href="merienda.ics" download>iPhone / Outlook</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= MODAL CONFIRMAR ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tit">
+  <div class="modal-card">
+    <button class="modal-x" type="button" aria-label="Cerrar" data-cerrar>×</button>
+    <form id="form-confirmar" novalidate>
+      <p class="script" id="modal-tit">Tu lugar en la mesa</p>
+      <p>Martes 22 de diciembre · 18 h · Sala Magdala</p>
+
+      <p class="modal-sep">1 · Transferí o depositá</p>
+      <p class="monto">$ 1.125</p>
+      <div class="transfer" id="transfer-modal" style="margin-top:8px;"></div>
+
+      <p class="modal-sep">2 · Contame de vos</p>
+      <label class="campo">¿Cómo querés aparecer en la mesa?
+        <input type="text" id="f-nombre" maxlength="24" placeholder="Tu nombre" autocomplete="given-name">
+      </label>
+      <div class="campo">¿De qué participaste conmigo?
+        <div class="chips" id="f-participo">
+          <label><input type="checkbox" value="Retiro"><span>Retiro</span></label>
+          <label><input type="checkbox" value="Mentoría"><span>Mentoría</span></label>
+          <label><input type="checkbox" value="Programa"><span>Programa</span></label>
+          <label><input type="checkbox" value="Comunidad"><span>Soy de la comunidad de Lu</span></label>
+        </div>
+      </div>
+      <label class="campo">Comprobante de la transferencia o del depósito
+        <span class="file-pick" id="f-comp-box"><span>📎</span><span id="f-comp-txt">Subí la captura o el PDF</span>
+        <input type="file" id="f-comp" accept="image/*,application/pdf"></span>
+      </label>
+      <label class="campo">Tu foto para la silla <span style="font-weight:300;">(opcional)</span>
+        <span class="foto-pick"><span class="prev" id="f-prev">＋</span><span>Elegí una foto tuya</span>
+        <input type="file" id="f-foto" accept="image/*"></span>
+      </label>
+
+      <p class="modal-sep">3 · Para cerrar el año <span style="text-transform:none;letter-spacing:0;font-weight:300;">(opcional)</span></p>
+      <label class="campo">¿Qué te llevás de este año?
+        <textarea id="f-llevas" maxlength="800" placeholder="Un aprendizaje, un cambio, un momento…"></textarea>
+      </label>
+      <label class="campo">¿Qué te gustaría vivir conmigo en 2027?
+        <textarea id="f-proximo" maxlength="800" placeholder="Un retiro, un taller, un tema… o lo que quieras contarme"></textarea>
+      </label>
+
+      <label class="check"><input type="checkbox" id="f-compromiso"><span>Me comprometo a ir. Si me surge algo, le aviso a Lu lo antes posible 🤍</span></label>
+      <p class="error" id="f-error" role="alert"></p>
+      <button class="btn btn-primary" type="submit" id="f-enviar">Confirmar mi lugar</button>
+      <p class="aviso">Tu nombre (y tu foto, si la subís) van a aparecer en la mesa de esta página. El comprobante y tus respuestas solo los ve Lu.</p>
+    </form>
+    <div class="exito" id="exito" hidden>
+      <p class="script">¡Te espero el 22!</p>
+      <p id="exito-txt">Tu lugar en la mesa ya es tuyo.</p>
+      <a class="btn btn-primary" id="exito-wa" href="#" target="_blank" rel="noopener">Avisale a Lu por WhatsApp</a>
+      <button class="btn btn-ghost" type="button" data-cerrar>Ver la mesa</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="script">Nos vemos el 22</span>
+  Lucía Umpierrez · Merienda de fin de año 2026
+</footer>
+
+<script src="mesa.js"></script>
+<script>
+  // ---- Datos del encuentro ----
+  var WHATSAPP = '59899281542';
+  var MENSAJE = '¡Hola Lu! 🌸 Ya transferí para la merienda de fin de año del martes 22 y te mando el comprobante. Me comprometo a ir 🤍\nSoy: ';
+  var waUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MENSAJE);
+  document.querySelectorAll('.js-confirmar').forEach(function(a){ a.href = waUrl; });
+
+  var gcal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Merienda de fin de año con Lu 🌸')
+    + '&dates=20261222T180000/20261222T203000'
+    + '&ctz=America/Montevideo'
+    + '&location=' + encodeURIComponent('Queriéndote (Sala Magdala), Ellauri 1249, Montevideo')
+    + '&details=' + encodeURIComponent('Merienda de fin de año con todas las que caminamos juntas este año.\nTu lugar ya está pago: $1.125 (merienda + propina).\nhttps://luciaumpz.github.io/retiro/merienda/');
+  document.querySelectorAll('.js-gcal').forEach(function(a){ a.href = gcal; });
+
+  // Botones "Agendalo": abren las opciones de calendario que están al lado
+  document.querySelectorAll('.js-cal').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var scope = b.closest('.invite, .det, .wrap');
+      var menu = scope && scope.querySelector('.cal-menu');
+      if (menu) menu.classList.toggle('open');
+    });
+  });
+
+  // Pétalos
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function petalos(box, n){
+    if (reduce || !box) return;
+    for (var p = 0; p < n; p++){
+      var el = document.createElement('span');
+      el.className = 'petal';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.animationDuration = (9 + Math.random() * 9) + 's';
+      el.style.animationDelay = (-Math.random() * 15) + 's';
+      el.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+      var s = 0.6 + Math.random() * 0.8;
+      el.style.width = (12 * s) + 'px'; el.style.height = (10 * s) + 'px';
+      box.appendChild(el);
+    }
+  }
+  petalos(document.getElementById('petals'), 18);
+  petalos(document.getElementById('petals-sobre'), 22);
+
+  // ---- Sobre de entrada ----
+  var sobre = document.getElementById('sobre');
+  var nombre = (new URLSearchParams(location.search).get('para') || '').trim().slice(0, 30);
+  if (nombre){
+    document.getElementById('para-sobre').textContent = 'para ' + nombre;
+    document.getElementById('hero-eyebrow').textContent = nombre + ', estás invitada';
+  }
+  var abierto = false;
+  function abrirSobre(){
+    if (abierto) return; abierto = true;
+    sobre.classList.add('abierto');
+    var t = reduce ? 0 : 1;
+    setTimeout(function(){
+      sobre.classList.add('fuera');
+      document.documentElement.classList.add('abierta');
+      document.documentElement.classList.remove('intro-on');
+    }, 2100 * t);
+    setTimeout(function(){ sobre.style.display = 'none'; }, 3100 * t + 50);
+  }
+  document.getElementById('abrir').addEventListener('click', abrirSobre);
+  document.getElementById('env').addEventListener('click', abrirSobre);
+
+
+  // ---- Datos para transferir (completar) ----
+  var TRANSFERENCIA = [
+    ['Cuenta', 'Prex'],
+    ['Número de cuenta', '86285', '86285'],
+    ['Titular', 'Lucía Umpierrez'],
+    ['Monto', '$ 1.125', '1125']
+  ];
+  function pintarTransfer(el){
+    if (!el) return;
+    el.innerHTML = '';
+    var h = document.createElement('h4'); h.textContent = 'Datos para transferir'; el.appendChild(h);
+    TRANSFERENCIA.forEach(function(d){
+      var row = document.createElement('div'); row.className = 'dato';
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = d[0];
+      var v = document.createElement('span'); v.className = 'v'; v.textContent = d[1];
+      var izq = document.createElement('div'); izq.appendChild(k); izq.appendChild(document.createElement('br')); izq.appendChild(v);
+      izq.style.textAlign = 'left'; v.style.textAlign = 'left';
+      row.appendChild(izq);
+      if (d[2]){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'copiar'; b.textContent = 'Copiar';
+        b.addEventListener('click', function(){
+          var txt = d[2];
+          (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){
+            b.textContent = '¡Copiado!'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600);
+          }).catch(function(){ b.textContent = txt; });
+        });
+        row.appendChild(b);
+      }
+      el.appendChild(row);
+    });
+    var nota = document.createElement('p');
+    nota.className = 'nota-deposito';
+    nota.textContent = '¿No podés transferir? También podés depositar en Redpagos o Abitab a la cuenta Prex 86285 y subir la foto del comprobante del depósito.';
+    el.appendChild(nota);
+  }
+  pintarTransfer(document.getElementById('transfer'));
+  pintarTransfer(document.getElementById('transfer-modal'));
+
+  // ---- Mesa y confirmaciones ----
+  var mesaEl = document.getElementById('mesa');
+  var cuposTxt = document.getElementById('cupos-txt');
+  var modal = document.getElementById('modal');
+  var form = document.getElementById('form-confirmar');
+  var exito = document.getElementById('exito');
+  var lleno = false;
+  var yaConfirmada = localStorage.getItem('merienda22-confirmada');
+
+  function pintar(lista){
+    var r = Mesa.render(mesaEl, lista || []);
+    if (lista === null || !Mesa.activa()){ cuposTxt.textContent = 'Los lugares se confirman por orden de llegada'; return; }
+    lleno = r.quedan === 0;
+    cuposTxt.innerHTML = lleno ? '<strong>¡La mesa está completa!</strong> Escribile a Lu para quedar en lista de espera.'
+      : 'Ya somos <strong>' + (r.ocupadas + 1) + '</strong> · quedan <strong>' + r.quedan + '</strong> ' + (r.quedan === 1 ? 'lugar' : 'lugares');
+    actualizarBotones();
+  }
+  function actualizarBotones(){
+    document.querySelectorAll('.js-confirmar').forEach(function(a){
+      var t = a.lastChild;
+      if (yaConfirmada) t.textContent = ' Ya confirmaste 🤍';
+      else if (lleno) t.textContent = ' Lista de espera';
+    });
+  }
+  pintar([]);
+  Mesa.cargar().then(pintar);
+
+  function abrirModal(){
+    form.hidden = false; exito.hidden = true;
+    if (yaConfirmada){ form.hidden = true; exito.hidden = false; document.getElementById('exito-txt').textContent = 'Ya tenés tu lugar en la mesa, ' + yaConfirmada + '.'; }
+    modal.classList.add('open');
+    if (!yaConfirmada) setTimeout(function(){ document.getElementById('f-nombre').focus(); }, 50);
+  }
+  function cerrarModal(){ modal.classList.remove('open'); }
+  modal.addEventListener('click', function(e){ if (e.target === modal || e.target.hasAttribute('data-cerrar')){ cerrarModal(); if (!exito.hidden) document.getElementById('confirmar').scrollIntoView({behavior:'smooth'}); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') cerrarModal(); });
+
+  document.querySelectorAll('.js-confirmar').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (!Mesa.activa()) return;            // sin planilla: va directo a WhatsApp
+      if (lleno && !yaConfirmada){
+        e.preventDefault();
+        window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola Lu! 🌸 Vi que la mesa de la merienda del 22 está completa. ¿Me anotás en la lista de espera? Soy: '), '_blank');
+        return;
+      }
+      e.preventDefault(); abrirModal();
+    });
+  });
+
+  var fotoData = '';
+  document.getElementById('f-foto').addEventListener('change', function(e){
+    Mesa.fotoChica(e.target.files[0]).then(function(d){
+      fotoData = d;
+      var prev = document.getElementById('f-prev');
+      prev.style.backgroundImage = d ? 'url(' + d + ')' : ''; prev.textContent = d ? '' : '＋';
+    });
+  });
+
+  var compData = null;
+  document.getElementById('f-comp').addEventListener('change', function(e){
+    var f = e.target.files[0], box = document.getElementById('f-comp-box'), txt = document.getElementById('f-comp-txt');
+    var err = document.getElementById('f-error');
+    compData = null; box.classList.remove('ok'); txt.textContent = 'Procesando…';
+    Mesa.comprobante(f).then(function(c){
+      compData = c; box.classList.add('ok'); txt.textContent = '✓ ' + (f.name || 'Comprobante listo'); err.textContent = '';
+    }).catch(function(m){ txt.textContent = 'Subí la captura o el PDF'; err.textContent = m; });
+  });
+
+  function lluviaPetalos(){
+    if (reduce) return;
+    var b = document.createElement('div'); b.className = 'burst';
+    for (var i = 0; i < 40; i++){
+      var el = document.createElement('span');
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+      el.style.animationDelay = (Math.random() * .8) + 's';
+      el.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+      b.appendChild(el);
+    }
+    document.body.appendChild(b);
+    setTimeout(function(){ b.remove(); }, 6000);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nombre = document.getElementById('f-nombre').value.trim();
+    var participo = Array.prototype.map.call(document.querySelectorAll('#f-participo input:checked'), function(i){ return i.value; });
+    var err = document.getElementById('f-error');
+    var btn = document.getElementById('f-enviar');
+    if (!nombre){ err.textContent = 'Escribí tu nombre'; return; }
+    if (!participo.length){ err.textContent = 'Contame de qué participaste (podés elegir varias)'; return; }
+    if (!compData){ err.textContent = 'Subí el comprobante de la transferencia o del depósito'; return; }
+    if (!document.getElementById('f-compromiso').checked){ err.textContent = 'Marcá que te comprometés a ir 🤍'; return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Guardando tu lugar…';
+    var datos = {
+      nombre: nombre, foto: fotoData, participo: participo.join(', '), comprobante: compData,
+      llevas: document.getElementById('f-llevas').value.trim(),
+      proximo: document.getElementById('f-proximo').value.trim()
+    };
+    Mesa.confirmar(datos).then(function(r){
+      btn.disabled = false; btn.textContent = 'Confirmar mi lugar';
+      if (r.lleno){ err.textContent = 'Uy, justo se completó la mesa. Escribile a Lu para la lista de espera.'; pintar(r.confirmadas); return; }
+      if (!r.ok){ err.textContent = r.error || 'No se pudo guardar. Probá de nuevo.'; return; }
+      yaConfirmada = nombre; localStorage.setItem('merienda22-confirmada', nombre);
+      document.getElementById('exito-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('¡Hola Lu! 🌸 Ya transferí y confirmé en la página: voy a la merienda de fin de año el martes 22 a las 18 h 🤍 Soy ' + nombre + '.');
+      document.getElementById('exito-txt').textContent = 'Recibí tu comprobante y ya estás sentada en la mesa, ' + nombre + '. Agendalo así no te lo olvidás.';
+      form.hidden = true; exito.hidden = false;
+      lluviaPetalos(); pintar(r.confirmadas);
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = 'Confirmar mi lugar';
+      err.textContent = 'No se pudo guardar. Revisá tu conexión y probá de nuevo.';
+    });
+  });
+
+  // Aparición suave al scrollear
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>

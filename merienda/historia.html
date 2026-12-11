@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La mesa se está llenando · Merienda de fin de año</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="mesa.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;background:#1E1530;}
+  body{display:flex;align-items:center;justify-content:center;font-family:'Jost',sans-serif;font-weight:300;}
+  /* Lienzo 9:16 que entra entero en la pantalla: sacale captura y subila a historias */
+  .story{
+    --w:min(100vw, calc(100vh * 9 / 16));
+    width:var(--w);height:calc(var(--w) * 16 / 9);font-size:calc(var(--w) / 23);
+    position:relative;overflow:hidden;color:#F3EEF9;text-align:center;
+    background:radial-gradient(ellipse at 50% 30%, #55407F 0%, #3D2B5E 45%, #2A1E3D 100%);
+    display:flex;flex-direction:column;align-items:center;padding:2em 1.2em 1.8em;
+  }
+  .story::before{content:"";position:absolute;inset:0;background:url('papel.jpg') center/cover;opacity:.09;}
+  .story > *{position:relative;}
+  .eyebrow{font-size:.55em;letter-spacing:.35em;text-transform:uppercase;color:#B9A3DA;font-weight:500;}
+  .titulo{font-family:'Parisienne',cursive;font-size:2.1em;line-height:1.05;margin:.25em 0 .1em;color:#fff;}
+  .fecha{font-family:'Cormorant Garamond',serif;font-size:1.05em;font-style:italic;color:#E8DDF2;margin-bottom:1.1em;}
+  .mesa-wrap{flex:1;display:flex;align-items:center;justify-content:center;width:100%;font-size:.6em;}
+  .mesa-wrap .mesa .nombre{font-size:1.15em;}
+  .cuenta{margin-top:.9em;font-family:'Cormorant Garamond',serif;font-size:1.35em;font-weight:500;color:#fff;}
+  .cuenta b{color:#D9AFC9;font-weight:600;}
+  .cta{margin-top:.45em;font-size:.62em;letter-spacing:.12em;color:#D9CBE9;}
+</style>
+</head>
+<body>
+  <div class="story">
+    <p class="eyebrow">Merienda de fin de año</p>
+    <p class="titulo">La mesa se está llenando</p>
+    <p class="fecha">Martes 22 de diciembre · 18 h · Sala Magdala</p>
+    <div class="mesa-wrap"><div id="mesa"></div></div>
+    <p class="cuenta" id="cuenta">&nbsp;</p>
+    <p class="cta">Confirmá tu lugar en el link 🤍</p>
+  </div>
+<script src="mesa.js"></script>
+<script>
+  var mesa = document.getElementById('mesa');
+  var cuenta = document.getElementById('cuenta');
+  function pintar(lista){
+    var r = Mesa.render(mesa, lista || []);
+    if (lista === null || !Mesa.activa()){ cuenta.innerHTML = '21 lugares + Lu'; return; }
+    cuenta.innerHTML = r.quedan === 0 ? '¡Mesa completa! 🥂'
+      : 'Ya somos <b>' + (r.ocupadas + 1) + '</b> · quedan <b>' + r.quedan + '</b> ' + (r.quedan === 1 ? 'lugar' : 'lugares');
+  }
+  pintar([]);
+  Mesa.cargar().then(pintar);
+</script>
+</body>
+</html>
