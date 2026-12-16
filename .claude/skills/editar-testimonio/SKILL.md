@@ -84,7 +84,9 @@ python3 .claude/skills/editar-testimonio/scripts/editar.py videos/X/original.mp4
   --salida videos/X/testimonio-vertical.mp4
 ```
 
-Opciones: `--formato vertical|cuadrado|horizontal`, `--titulo` (opcional, arriba todo el video), `--mayusculas`, `--sin-resaltado` (sin la palabra activa en amarillo). El audio se normaliza a volumen de redes (−16 LUFS).
+Estilo por defecto: Montserrat ExtraBold (título en Montserrat Black) en amarillo pastel `#FFE9A0`, con la palabra que se está diciendo en blanco. Las fuentes vienen en `fuentes/` y no hace falta instalarlas.
+
+Opciones: `--formato vertical|cuadrado|horizontal`, `--titulo` (opcional, arriba todo el video), `--color "#RRGGBB"`, `--color-resaltado "#RRGGBB"`, `--mayusculas`, `--sin-resaltado` (todo el texto del mismo color). El audio se normaliza a volumen de redes (−16 LUFS).
 
 ## 7. Revisar y entregar
 

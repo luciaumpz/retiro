@@ -17,6 +17,15 @@ la vista galeria de Zoom). Lo que no llena la pantalla se rellena con el mismo v
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 
+FUENTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fuentes")
+
+
+def color_ass(hexa):
+    """#RRGGBB -> &H00BBGGRR (formato de color de ASS)"""
+    h = hexa.lstrip("#")
+    return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}".upper()
+
+
 FORMATOS = {"vertical": (1080, 1920), "cuadrado": (1080, 1080), "horizontal": (1920, 1080)}
 
 
@@ -92,7 +101,8 @@ def ass_escape(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def escribir_ass(bloques, ruta, ancho, alto, resaltar, titulo, mayusculas):
+def escribir_ass(bloques, ruta, ancho, alto, resaltar, titulo, mayusculas, color, color_res):
+    c, cr = color_ass(color), color_ass(color_res)
     tam = int(ancho * (0.075 if ancho < alto else 0.05))
     margen = int(alto * (0.20 if ancho < alto else 0.08))
     cab = f"""[Script Info]
@@ -104,8 +114,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter ExtraBold,{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},2,2,60,60,{margen},1
-Style: Titulo,Inter Black,{int(tam * 0.9)},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},0,8,60,60,{int(alto * 0.07)},1
+Style: Sub,Montserrat ExtraBold,{tam},{c},{c},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},2,2,60,60,{margen},1
+Style: Titulo,Montserrat Black,{int(tam * 0.9)},{c},{c},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},0,8,60,60,{int(alto * 0.07)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -129,7 +139,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for j, p in enumerate(pal):
             ini = b["s"] if j == 0 else p["s"]
             fin = pal[j + 1]["s"] if j + 1 < len(pal) else fin_b
-            txt = " ".join("{\\c&H00D4FF&}" + w + "{\\c&HFFFFFF&}" if k == j else w
+            txt = " ".join("{\\c" + cr + "&}" + w + "{\\c" + c + "&}" if k == j else w
                            for k, w in enumerate(ps))
             ev.append(f"Dialogue: 0,{ass_tiempo(ini)},{ass_tiempo(fin)},Sub,,0,0,0,,{txt}")
     with open(ruta, "w", encoding="utf-8") as f:
@@ -151,7 +161,7 @@ def render(video, tramos, ass, formato, encuadre, salida):
           f"[a1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:2,eq=brightness=-0.08[fondo];"
           f"[a2]scale={W}:{H}:force_original_aspect_ratio=decrease[frente];"
           f"[fondo][frente]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p,"
-          f"subtitles='{ass}'[vout];"
+          f"subtitles='{ass}':fontsdir='{FUENTES}'[vout];"
           f"[ac]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]")
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", "-i", video, "-filter_complex", f,
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
@@ -167,6 +177,8 @@ def main():
     p.add_argument("--formato", default="vertical", choices=FORMATOS)
     p.add_argument("--encuadre", default=None, help="x,y,ancho,alto en pixeles del original")
     p.add_argument("--titulo", default=None)
+    p.add_argument("--color", default="#FFE9A0", help="color del texto (#RRGGBB). Default: amarillo pastel")
+    p.add_argument("--color-resaltado", default="#FFFFFF", help="color de la palabra que se esta diciendo")
     p.add_argument("--sin-resaltado", action="store_true")
     p.add_argument("--mayusculas", action="store_true")
     p.add_argument("--solo-subtitulos", default=None, help="escribe el JSON editable y termina")
@@ -199,7 +211,7 @@ def main():
         enc = f"{w}:{h}:{x}:{y}"
     with tempfile.TemporaryDirectory() as tmp:
         ass = os.path.join(tmp, "subs.ass")
-        escribir_ass(bloques, ass, W, H, not a.sin_resaltado, a.titulo, a.mayusculas)
+        escribir_ass(bloques, ass, W, H, not a.sin_resaltado, a.titulo, a.mayusculas, a.color, a.color_resaltado)
         render(a.video, tramos, ass, a.formato, enc, a.salida)
     print(a.salida)
 
