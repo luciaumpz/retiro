@@ -64,6 +64,8 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p
 - Si aparece la pantalla compartida en el tramo, elegí otro tramo o recortá a la cámara.
 - Lo que no llena la pantalla se rellena con el mismo video desenfocado.
 
+**Ojo con la vista de orador:** Zoom tarda uno o dos segundos en cambiar de cámara. Mirá un cuadro por segundo de cada tramo y no uses partes donde en pantalla se vea otra persona, en especial la anfitriona. Si la frase vale la pena igual, tapá ese momento con una imagen (`--cubrir`, paso 6) en vez de mostrarla.
+
 ## 5. Subtítulos
 
 ```bash
@@ -85,6 +87,8 @@ python3 .claude/skills/editar-testimonio/scripts/editar.py videos/X/original.mp4
 ```
 
 Estilo por defecto: Montserrat ExtraBold (título en Montserrat Black) en amarillo pastel `#FFE9A0`, con la palabra que se está diciendo en blanco. Las fuentes vienen en `fuentes/` y no hace falta instalarlas.
+
+`--cubrir "imagen.png@MM:SS-MM:SS"` (tiempos del original, se puede repetir) tapa ese momento con una imagen a pantalla completa, con zoom lento y fundido; los subtítulos siguen encima. Para conseguir la imagen: Canva `generate-image` → `create-design` (Instagram Story) con esa imagen → `export-design` en PNG 1080×1920 → bajarla (el host `export-download.canva.com` tiene que estar permitido).
 
 Opciones: `--formato vertical|cuadrado|horizontal`, `--titulo` (opcional, arriba todo el video), `--color "#RRGGBB"`, `--color-resaltado "#RRGGBB"`, `--mayusculas`, `--sin-resaltado` (todo el texto del mismo color). El audio se normaliza a volumen de redes (−16 LUFS).
 

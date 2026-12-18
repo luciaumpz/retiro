@@ -146,13 +146,27 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         f.write(cab + "\n".join(ev) + "\n")
 
 
-def render(video, tramos, ass, formato, encuadre, salida):
+def a_tiempo_clip(t, tramos):
+    """Pasa un tiempo del video original al tiempo del clip final."""
+    base = 0.0
+    for tr in tramos:
+        if tr["ini"] - 0.5 <= t <= tr["fin"] + 0.5:
+            return base + min(max(t, tr["ini"]), tr["fin"]) - tr["ini"]
+        base += tr["fin"] - tr["ini"]
+    sys.exit(f"El tiempo {t} no cae dentro de ningun tramo")
+
+
+def render(video, tramos, ass, formato, encuadre, salida, cubrir=()):
     W, H = FORMATOS[formato]
-    partes = []
+    # cada tramo entra como una lectura aparte del original (busqueda rapida, poca memoria,
+    # y permite tramos en cualquier orden)
+    entradas, partes = [], []
     for i, tr in enumerate(tramos):
-        partes.append(f"[0:v]trim={tr['ini']}:{tr['fin']},setpts=PTS-STARTPTS[v{i}];"
-                      f"[0:a]atrim={tr['ini']}:{tr['fin']},asetpts=PTS-STARTPTS,"
-                      f"afade=t=in:d=0.08,afade=t=out:st={max(0, tr['fin'] - tr['ini'] - 0.12):.3f}:d=0.12[a{i}]")
+        d = tr["fin"] - tr["ini"]
+        entradas += ["-ss", f"{tr['ini']:.3f}", "-t", f"{d:.3f}", "-i", video]
+        partes.append(f"[{i}:v]setpts=PTS-STARTPTS[v{i}];"
+                      f"[{i}:a]asetpts=PTS-STARTPTS,"
+                      f"afade=t=in:d=0.08,afade=t=out:st={max(0, d - 0.12):.3f}:d=0.12[a{i}]")
     n = len(tramos)
     f = ";".join(partes) + ";"
     f += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac];"
@@ -160,10 +174,19 @@ def render(video, tramos, ass, formato, encuadre, salida):
     f += (f"[vc]{rec}fps=30,split[a1][a2];"
           f"[a1]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:2,eq=brightness=-0.08[fondo];"
           f"[a2]scale={W}:{H}:force_original_aspect_ratio=decrease[frente];"
-          f"[fondo][frente]overlay=(W-w)/2:(H-h)/2,setsar=1,format=yuv420p,"
-          f"subtitles='{ass}':fontsdir='{FUENTES}'[vout];"
+          f"[fondo][frente]overlay=(W-w)/2:(H-h)/2,setsar=1[base0];")
+    for k, (img, a, b) in enumerate(cubrir):
+        d = b - a
+        entradas += ["-framerate", "30", "-loop", "1", "-t", f"{d + 0.1:.3f}", "-i", img]
+        # imagen a pantalla completa con un zoom lento, que entra y sale con un fundido corto
+        f += (f"[{n + k}:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+              f"zoompan=z='1+0.06*on/({d:.3f}*30)':d=1:s={W}x{H}:fps=30,"
+              f"format=yuva420p,fade=t=in:d=0.25:alpha=1,fade=t=out:st={max(0, d - 0.25):.3f}:d=0.25:alpha=1,"
+              f"setpts=PTS-STARTPTS+{a:.3f}/TB[img{k}];"
+              f"[base{k}][img{k}]overlay=0:0:eof_action=pass:enable='between(t,{a:.3f},{b:.3f})'[base{k + 1}];")
+    f += (f"[base{len(cubrir)}]format=yuv420p,subtitles='{ass}':fontsdir='{FUENTES}'[vout];"
           f"[ac]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]")
-    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", "-i", video, "-filter_complex", f,
+    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", f,
            "-map", "[vout]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", salida]
     subprocess.run(cmd, check=True)
@@ -177,6 +200,8 @@ def main():
     p.add_argument("--formato", default="vertical", choices=FORMATOS)
     p.add_argument("--encuadre", default=None, help="x,y,ancho,alto en pixeles del original")
     p.add_argument("--titulo", default=None)
+    p.add_argument("--cubrir", action="append", default=[],
+                   help='"imagen.png@MM:SS-MM:SS" (tiempos del original): tapa ese momento con la imagen. Se puede repetir')
     p.add_argument("--color", default="#FFE9A0", help="color del texto (#RRGGBB). Default: amarillo pastel")
     p.add_argument("--color-resaltado", default="#FFFFFF", help="color de la palabra que se esta diciendo")
     p.add_argument("--sin-resaltado", action="store_true")
@@ -212,7 +237,12 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         ass = os.path.join(tmp, "subs.ass")
         escribir_ass(bloques, ass, W, H, not a.sin_resaltado, a.titulo, a.mayusculas, a.color, a.color_resaltado)
-        render(a.video, tramos, ass, a.formato, enc, a.salida)
+        cubrir = []
+        for c in a.cubrir:
+            img, rango = c.rsplit("@", 1)
+            ini, fin = rango.split("-")
+            cubrir.append((img, a_tiempo_clip(a_segundos(ini), tramos), a_tiempo_clip(a_segundos(fin), tramos)))
+        render(a.video, tramos, ass, a.formato, enc, a.salida, cubrir)
     print(a.salida)
 
 
