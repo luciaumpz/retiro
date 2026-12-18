@@ -90,7 +90,18 @@ Estilo por defecto: Montserrat ExtraBold (título en Montserrat Black) en amaril
 
 `--cubrir "imagen.png@MM:SS-MM:SS"` (tiempos del original, se puede repetir) tapa ese momento con una imagen a pantalla completa, con zoom lento y fundido; los subtítulos siguen encima. Para conseguir la imagen: Canva `generate-image` → `create-design` (Instagram Story) con esa imagen → `export-design` en PNG 1080×1920 → bajarla (el host `export-download.canva.com` tiene que estar permitido).
 
-Opciones: `--formato vertical|cuadrado|horizontal`, `--titulo` (opcional, arriba todo el video), `--color "#RRGGBB"`, `--color-resaltado "#RRGGBB"`, `--mayusculas`, `--sin-resaltado` (todo el texto del mismo color). El audio se normaliza a volumen de redes (−16 LUFS).
+Opciones: `--formato vertical|cuadrado|horizontal`, `--titulo` (opcional, arriba todo el video), `--color "#RRGGBB"`, `--color-resaltado "#RRGGBB"`, `--mayusculas`, `--sin-resaltado` (todo el texto del mismo color), `--sin-borde` (letra limpia, sin contorno ni sombra: ojo que sobre fondos claros se lee menos). El audio se normaliza a volumen de redes (−16 LUFS).
+
+## 6b. Video dentro de una foto (compu, celular)
+
+Si te mandan una foto de la compu para "pegar" el video en la pantalla, armá la versión horizontal y después:
+
+```bash
+python3 .claude/skills/editar-testimonio/scripts/pantalla.py foto.jpg videos/X/testimonio-horizontal.mp4 \
+  --esquinas "x,y x,y x,y x,y" --salida videos/X/testimonio-compu.mp4
+```
+
+Las esquinas van en píxeles de la foto original: arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda. Incluí la barra de tareas: es parte de la pantalla. Sin `--esquinas` intenta detectarlas sola (la zona clara más grande) y las imprime, pero suele cortar la barra de tareas: verificalas con recortes ampliados de cada esquina. El resultado tiene el tamaño de la foto (vertical si la foto es vertical), así que sirve para historias.
 
 ## 7. Revisar y entregar
 

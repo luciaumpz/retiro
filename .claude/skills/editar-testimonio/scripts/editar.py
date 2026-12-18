@@ -101,10 +101,11 @@ def ass_escape(s):
     return s.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def escribir_ass(bloques, ruta, ancho, alto, resaltar, titulo, mayusculas, color, color_res):
+def escribir_ass(bloques, ruta, ancho, alto, resaltar, titulo, mayusculas, color, color_res, borde=True):
     c, cr = color_ass(color), color_ass(color_res)
     tam = int(ancho * (0.075 if ancho < alto else 0.05))
     margen = int(alto * (0.20 if ancho < alto else 0.08))
+    grosor, sombra = (max(3, tam // 12), 2) if borde else (0, 0)
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {ancho}
@@ -114,8 +115,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Montserrat ExtraBold,{tam},{c},{c},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},2,2,60,60,{margen},1
-Style: Titulo,Montserrat Black,{int(tam * 0.9)},{c},{c},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{max(3, tam // 12)},0,8,60,60,{int(alto * 0.07)},1
+Style: Sub,Montserrat ExtraBold,{tam},{c},{c},&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,{grosor},{sombra},2,60,60,{margen},1
+Style: Titulo,Montserrat Black,{int(tam * 0.9)},{c},{c},&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,{grosor},0,8,60,60,{int(alto * 0.07)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -179,7 +180,10 @@ def render(video, tramos, ass, formato, encuadre, salida, cubrir=()):
         d = b - a
         entradas += ["-framerate", "30", "-loop", "1", "-t", f"{d + 0.1:.3f}", "-i", img]
         # imagen a pantalla completa con un zoom lento, que entra y sale con un fundido corto
-        f += (f"[{n + k}:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+        f += (f"[{n + k}:v]split[ci{k}][cf{k}];"
+              f"[ci{k}]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},boxblur=60:2,eq=brightness=-0.08[cb{k}];"
+              f"[cf{k}]scale={W * 2}:{H * 2}:force_original_aspect_ratio=decrease[cc{k}];"
+              f"[cb{k}][cc{k}]overlay=(W-w)/2:(H-h)/2,"
               f"zoompan=z='1+0.06*on/({d:.3f}*30)':d=1:s={W}x{H}:fps=30,"
               f"format=yuva420p,fade=t=in:d=0.25:alpha=1,fade=t=out:st={max(0, d - 0.25):.3f}:d=0.25:alpha=1,"
               f"setpts=PTS-STARTPTS+{a:.3f}/TB[img{k}];"
@@ -205,6 +209,7 @@ def main():
     p.add_argument("--color", default="#FFE9A0", help="color del texto (#RRGGBB). Default: amarillo pastel")
     p.add_argument("--color-resaltado", default="#FFFFFF", help="color de la palabra que se esta diciendo")
     p.add_argument("--sin-resaltado", action="store_true")
+    p.add_argument("--sin-borde", action="store_true", help="letra limpia: sin contorno negro ni sombra")
     p.add_argument("--mayusculas", action="store_true")
     p.add_argument("--solo-subtitulos", default=None, help="escribe el JSON editable y termina")
     p.add_argument("--subtitulos", default=None, help="usa un JSON de subtitulos ya corregido")
@@ -236,7 +241,7 @@ def main():
         enc = f"{w}:{h}:{x}:{y}"
     with tempfile.TemporaryDirectory() as tmp:
         ass = os.path.join(tmp, "subs.ass")
-        escribir_ass(bloques, ass, W, H, not a.sin_resaltado, a.titulo, a.mayusculas, a.color, a.color_resaltado)
+        escribir_ass(bloques, ass, W, H, not a.sin_resaltado, a.titulo, a.mayusculas, a.color, a.color_resaltado, not a.sin_borde)
         cubrir = []
         for c in a.cubrir:
             img, rango = c.rsplit("@", 1)
