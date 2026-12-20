@@ -1,6 +1,6 @@
 ---
 name: editar-testimonio
-description: Edita la grabación de una clase (Zoom, Meet, etc.) para sacar el mejor fragmento de un testimonio y devolver un video corto con subtítulos quemados, listo para redes (reel/historia vertical, cuadrado u horizontal). Usala cuando pidan "sacar el testimonio", "cortar la mejor parte de la clase", "hacer un reel con subtítulos" o editar un video a partir de lo que se dice en él.
+description: Edita videos para redes. (a) Saca el mejor fragmento de un testimonio de una clase grabada (Zoom, Meet) con subtítulos; (b) edita un reel vertical hablado a cámara con su estilo de marca: retoque de rostro, más luz, cortes de pausas, zooms, subtítulos amarillo pastel, frases grandes, blanco y negro, efectos de sonido y llamado a la acción. Usala cuando pidan "sacar el testimonio", "cortar la mejor parte de la clase", "editar este reel", "hacer un reel con subtítulos" o editar un video a partir de lo que se dice en él.
 ---
 
 # Editar testimonio de una clase
@@ -12,7 +12,8 @@ Los scripts están en `.claude/skills/editar-testimonio/scripts/`. Trabajá en `
 ## 0. Dependencias
 
 ```bash
-which ffmpeg && python3 -c "import faster_whisper" || pip install -q faster-whisper
+which ffmpeg && python3 -c "import faster_whisper, mediapipe, cv2" || pip install -q faster-whisper mediapipe opencv-python-headless
+python3 -c "import mediapipe" && ldconfig -p | grep -q libEGL || apt-get install -y -q libegl1 libgles2
 ```
 
 Los modelos Whisper se bajan de Hugging Face la primera vez; el entorno "retiro" tiene esos hosts permitidos. Si la red lo bloquea, pedí acceso a `huggingface.co`, `cdn-lfs.hf.co`, `us.aws.cdn.hf.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`.
@@ -108,3 +109,28 @@ Las esquinas van en píxeles de la foto original: arriba-izquierda, arriba-derec
 Sacá 3–4 cuadros del resultado, miralos (subtítulos legibles, que no tapen la cara, encuadre correcto) y escuchá mentalmente los cortes: que ninguno quede a mitad de palabra. Después mandá el video con SendUserFile y contá en dos líneas qué tramo elegiste, cuánto dura y qué se puede ajustar (otro tramo, título, formato).
 
 Recordale, solo la primera vez, confirmar que la persona del testimonio está de acuerdo con que se publique.
+
+## 8. Reel hablado a cámara (estilo de marca)
+
+Para un video vertical donde ella habla a cámara. **Siempre**, en todo video que suba, van el retoque leve de rostro y la mejora de luz/calidad (le gustan así).
+
+1. **Retoque de rostro** (lento: ~1 min por cada 20 s de video; correlo en segundo plano):
+   `python3 scripts/retoque.py reel.mp4 --salida reel_retocado.mp4 --fuerza 0.5 --luz 0.03`
+   Para probar un cuadro antes/después: `--cuadro 12.5 --salida cmp.png`.
+2. **Transcribir** con `--modelo medium` (tiempos por palabra precisos).
+3. **Proponer el plan** (tabla corta) y esperar el ok: dónde van las frases grandes, qué se corta, correcciones de subtítulos, llamado a la acción final.
+4. **Plan JSON** (ver el encabezado de `scripts/reel.py`): inicio/fin, `cortar` (palabras sueltas a sacar), `correcciones` (inicio de palabra → texto; "" la borra), `bn` (blanco y negro, para recuerdos / el "antes"), `textos`, `sonidos`, `cola` (segundos congelados al final para el CTA).
+5. **Render**: `python3 scripts/reel.py plan.json --salida reel-final.mp4` (probá antes con `--muestra 0-25`). Hace solo: cortes de pausas > 0.35 s, alterna plano normal / cerrado (1.15) cada ~3.5 s centrado en la cara, la mejora de `mejorar.py`, subtítulos, sonidos y loudnorm a -16 LUFS. Para mandar, re-encodeá con `-crf 22` (pesa la mitad).
+
+Estilos de `textos` (sacados de su video de ejemplo):
+- `bloque`: MAYÚSCULAS Montserrat Black amarillo pastel, las palabras aparecen de a una. `|` corta línea (`"ESTEMOS|PREPARADAS|O NO"`). Para frases fuertes / números clave.
+- `serif`: Cormorant Garamond elegante; `*palabra*` va en cursiva (`"hace *cinco años*"`). Para frases emotivas, tiempos, el cierre.
+- `numero`: número gigante con pop, para pasos o listas. Duración ~1 s.
+- `cta`: blanco grande + segunda línea pastel (`"GUARDALO|para leerlo esta noche antes de dormir"`), sobre la cola congelada.
+- `zoom` (1.2–1.3) cierra el plano mientras dura el texto; `sonido` + `volumen` le pone un efecto.
+
+Mientras hay un texto grande, el subtítulo chico se oculta. Los subtítulos chicos van **sin sombra ni borde**; solo los textos grandes llevan un halo oscuro casi invisible para que se lean.
+
+Sonidos (`sonidos/`, generados con `scripts/generar_sonidos.py`, sin derechos de terceros): `whoosh` (transiciones), `pop` (números, textos), `boom` (frase fuerte), `ding` (momento lindo / cierre), `riser` (antes de algo importante), `click`. Volúmenes 0.18–0.35: que acompañen, no que tapen la voz.
+
+Revisá con cuadros de cada texto grande (que no tape la cara, que entre en el ancho) y re-transcribí los cortes de palabras (`transcribir.py --desde --hasta` sobre el resultado) para confirmar que suenan limpios.
