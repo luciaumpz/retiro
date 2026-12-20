@@ -125,7 +125,7 @@ def main():
     lee = subprocess.Popen(["ffmpeg", "-v", "error", "-i", a.video, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                            stdout=subprocess.PIPE)
     escribe = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
-                                "-r", fps, "-i", "-", "-i", a.video, "-map", "0:v", "-map", "1:a?",
+                                "-r", fps, "-i", "-", "-i", a.video, "-map", "0:v", "-map", "1:a?", "-map_chapters", "-1", "-map_metadata", "-1",
                                 "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
                                 "-c:a", "copy", "-movflags", "+faststart", a.salida], stdin=subprocess.PIPE)
     tam, i = w * h * 3, 0

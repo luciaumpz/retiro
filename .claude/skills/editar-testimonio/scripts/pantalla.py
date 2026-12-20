@@ -75,7 +75,7 @@ def main():
                            stdout=subprocess.PIPE)
     escribe = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
                                 "-s", f"{W}x{H}", "-r", fps, "-i", "-", "-i", a.video,
-                                "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                                "-map", "0:v", "-map", "1:a?", "-map_chapters", "-1", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                                 "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", a.salida],
                                stdin=subprocess.PIPE)
     tam = vw * vh * 3

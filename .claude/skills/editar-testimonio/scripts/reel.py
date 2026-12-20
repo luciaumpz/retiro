@@ -369,7 +369,7 @@ def main():
     if a.muestra:
         m0, m1 = (float(x) for x in a.muestra.split("-"))
         extra = ["-ss", str(m0), "-t", str(m1 - m0)]
-    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", f, "-map", "[vout]", "-map", "[aout]",
+    cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", f, "-map", "[vout]", "-map", "[aout]", "-map_chapters", "-1", "-map_metadata", "-1",
            *extra, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.salida]
     subprocess.run(cmd, check=True)
