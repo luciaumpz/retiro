@@ -104,6 +104,10 @@ python3 .claude/skills/editar-testimonio/scripts/pantalla.py foto.jpg videos/X/t
 
 Las esquinas van en píxeles de la foto original: arriba-izquierda, arriba-derecha, abajo-derecha, abajo-izquierda. Incluí la barra de tareas: es parte de la pantalla. Sin `--esquinas` intenta detectarlas sola (la zona clara más grande) y las imprime, pero suele cortar la barra de tareas: verificalas con recortes ampliados de cada esquina. El resultado tiene el tamaño de la foto (vertical si la foto es vertical), así que sirve para historias.
 
+## 6c. Testimonios de varios videos (o con encuadre que cambia)
+
+Si los testimonios están en distintos archivos, o es una pantalla filmada con el celu en mano (el encuadre se mueve), usá `scripts/combinar.py plan.json --salida X.mp4`: cada tramo dice de qué video sale y su propio encuadre (ver el encabezado del script). Hace el mismo estilo de subtítulos (amarillo pastel, sin borde), agranda el encuadre sobre fondo difuminado, mejora la imagen y limpia la voz después de unir (ruido, volumen parejo entre personas). Si el audio de alguien es malo, transcribí esa zona con el audio realzado (`ffmpeg -af "dynaudnorm=f=150:g=15,volume=2"` a un wav) para que Whisper no deje huecos. Para saber quién habla en Zoom, mirá el recuadro verde.
+
 ## 7. Revisar y entregar
 
 Sacá 3–4 cuadros del resultado, miralos (subtítulos legibles, que no tapen la cara, encuadre correcto) y escuchá mentalmente los cortes: que ninguno quede a mitad de palabra. Después mandá el video con SendUserFile y contá en dos líneas qué tramo elegiste, cuánto dura y qué se puede ajustar (otro tramo, título, formato).
