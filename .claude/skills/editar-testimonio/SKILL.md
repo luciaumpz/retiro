@@ -138,3 +138,11 @@ Mientras hay un texto grande, el subtítulo chico se oculta. Los subtítulos chi
 Sonidos (`sonidos/`, generados con `scripts/generar_sonidos.py`, sin derechos de terceros): `whoosh` (transiciones), `pop` (números, textos), `boom` (frase fuerte), `ding` (momento lindo / cierre), `riser` (antes de algo importante), `click`. Volúmenes 0.18–0.35: que acompañen, no que tapen la voz.
 
 Revisá con cuadros de cada texto grande (que no tape la cara, que entre en el ancho) y re-transcribí los cortes de palabras (`transcribir.py --desde --hasta` sobre el resultado) para confirmar que suenan limpios.
+
+## 9. Video recuerdo (familia, fiestas, viajes)
+
+Para juntar muchos videos cortos de un evento en un recuerdo lindo con música:
+1. Bajá todos (la carpeta de Drive compartida con link un rato; después recordale volver a "Restringido"). El nombre del archivo del celu (`AAAAMMDD_HHMMSS`) da el orden cronológico.
+2. Mirá todo con hojas de cuadros (`ffmpeg ... fps=1/N,scale=160:-1,tile=12x1`) y transcribí para saber dónde hay voces que valen la pena (risas, reacciones, saludos).
+3. Plan JSON (ver `scripts/recuerdo.py`): cada clip con inicio, largo en tiempos de música y `"voz": true` si se tiene que escuchar.
+4. `python3 scripts/recuerdo.py plan.json --salida recuerdo.mp4` (y `--sin-musica` para una versión con el sonido original). Compone una música navideña original con `scripts/musica_navidad.py` (campanitas, piano, cascabeles; sin derechos de terceros), corta en el pulso, funde los clips, mejora la luz, baja la música donde hay voces y pone título y cierre en Cormorant.
