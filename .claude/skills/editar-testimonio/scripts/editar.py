@@ -191,7 +191,7 @@ def render(video, tramos, ass, formato, encuadre, salida, cubrir=()):
     f += (f"[base{len(cubrir)}]format=yuv420p,subtitles='{ass}':fontsdir='{FUENTES}'[vout];"
           f"[ac]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]")
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", f,
-           "-map", "[vout]", "-map", "[aout]", "-map_chapters", "-1", "-map_metadata", "-1", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+           "-map", "[vout]", "-map", "[aout]", "-map_chapters", "-1", "-map_metadata", "-1", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-preset", "medium", "-crf", "20",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", salida]
     subprocess.run(cmd, check=True)
 

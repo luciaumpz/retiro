@@ -81,7 +81,7 @@ def main():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(a.cuadro), "-i", a.video, "-frames:v", "1",
                         "-filter_complex", f"[0:v]split[a][b];[b]{f}[m];[a][m]hstack", a.salida], check=True)
     else:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", a.video, "-vf", f, "-c:v", "libx264",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", a.video, "-vf", f, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
                         "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy",
                         "-movflags", "+faststart", a.salida], check=True)
     print(a.salida)

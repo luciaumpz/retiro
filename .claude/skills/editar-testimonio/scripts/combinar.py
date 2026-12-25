@@ -85,7 +85,7 @@ def main():
     f += f"[vc]subtitles='{ass}':fontsdir='{FUENTES}'[vout];[ac]highpass=f=90,afftdn=nf=-25,dynaudnorm=f=150:g=15:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[aout]"
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", f,
            "-map", "[vout]", "-map", "[aout]", "-map_chapters", "-1", "-map_metadata", "-1",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
            "-movflags", "+faststart", a.salida]
     subprocess.run(cmd, check=True)
     dur = sum(t["fin"] - t["ini"] for t in tramos)

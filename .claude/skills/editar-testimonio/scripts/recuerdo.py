@@ -139,7 +139,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                  "aresample=48000[aout]")
     cmd = ["ffmpeg", "-y", "-v", "error", "-stats", *entradas, "-filter_complex", ";".join(f),
            "-map", "[vout]", "-map", "[aout]", "-map_chapters", "-1", "-map_metadata", "-1",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-preset", "medium", "-crf", "20", "-r", str(FPS),
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", a.salida]
     subprocess.run(cmd, check=True)
     print(f"{a.salida}  ({total:.1f} s, {n} clips)")
